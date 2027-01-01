@@ -24,6 +24,7 @@
     <span class="user">
       {% if request.user.is_authenticated %}
         Hello {{ request.user.first_name|default:request.user.username }},
+        <a href="{% url "edit" %}">Edit profile</a>
         <form action="{% url "logout" %}" method="post">
           {% csrf_token %}
           <button type="submit">Logout</button>
@@ -34,6 +35,11 @@
     </span>
   </div>
   <div id="content">
+    {% if messages %}
+      {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
     {% block content %}
     {% endblock %}
   </div>
