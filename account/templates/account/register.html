@@ -3,14 +3,22 @@
 {% block title %}Create an account{% endblock %}
 
 {% block content %}
-  <h1>Create an account</h1>
-  <p>Please, sign up using the following form:</p>
-  {% if user_form.errors %}
-    <p>Please correct the errors below.</p>
-  {% endif %}
-  <form method="post">
-    {{ user_form.as_p }}
-    {% csrf_token %}
-    <p><input type="submit" value="Create my account"></p>
-  </form>
+  <div class="auth-layout">
+    <section class="auth-card">
+      <p class="eyebrow">Join Bookmarks</p>
+      <h1>Create an account</h1>
+      <p class="lead">Save and organize your favorite resources.</p>
+      {% if user_form.errors %}
+        <p class="form-errors">Please correct the errors below.</p>
+      {% endif %}
+      <form method="post">
+        {{ user_form.as_p }}
+        {% csrf_token %}
+        <p><input class="primary-button full-button" type="submit" value="Create my account"></p>
+      </form>
+      <div class="auth-links">
+        <span>Already have an account? <a href="{% url 'login' %}">Log in</a></span>
+      </div>
+    </section>
+  </div>
 {% endblock %}

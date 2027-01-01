@@ -3,9 +3,13 @@
 {% block title %}Welcome{% endblock %}
 
 {% block content %}
-  <h1>Welcome {{ new_user.first_name }}!</h1>
-  <p>
-    Your account has been successfully created.
-    Now you can <a href="{% url "login" %}">log in</a>.
-  </p>
+  <div class="auth-layout">
+    <section class="auth-card compact">
+      <div class="status-icon" aria-hidden="true">&#10003;</div>
+      <p class="eyebrow">Account created</p>
+      <h1>Welcome, {{ new_user.first_name|default:new_user.username }}!</h1>
+      <p class="lead">Your account is ready. Sign in to start building your collection.</p>
+      <a class="primary-button full-button" href="{% url 'login' %}">Go to log in</a>
+    </section>
+  </div>
 {% endblock %}

@@ -3,9 +3,12 @@
 {% block title %}Logged out{% endblock %}
 
 {% block content %}
-  <h1>Logged out</h1>
-  <p>
-    You have been successfully logged out.
-    You can <a href="{% url "login" %}">log-in again</a>.
-  </p>
+  <div class="auth-layout">
+    <section class="auth-card compact">
+      <p class="eyebrow">See you soon</p>
+      <h1>You’re logged out</h1>
+      <p class="lead">Your account is safe. Log in again whenever you're ready.</p>
+      <a class="primary-button full-button" href="{% url 'login' %}">Log in again</a>
+    </section>
+  </div>
 {% endblock %}
