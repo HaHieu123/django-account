@@ -16,13 +16,10 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='profile',
             name='user',
-            field=models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='profile', to=settings.AUTH_USER_MODEL),
-        ),
-        migrations.RunPython(
-            lambda apps, schema_editor: [
-                apps.get_model('account', 'Profile').objects.get_or_create(user=user)
-                for user in apps.get_model(settings.AUTH_USER_MODEL.split('.')[0], settings.AUTH_USER_MODEL.split('.')[1]).objects.all()
-            ],
-            reverse_code=migrations.RunPython.noop,
+            field=models.OneToOneField(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='profile',
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

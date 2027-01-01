@@ -15,6 +15,7 @@ class Profile(models.Model):
         upload_to='users/%Y/%m/%d/',
         blank=True,
     )
+
     def __str__(self):
         return f"Profile of {self.user.username}"
 
